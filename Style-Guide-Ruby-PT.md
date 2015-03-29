@@ -1,15 +1,14 @@
-## 1 Cabeçalho
+##1 - Cabeçalho
 
 O código deve possuir um cabeçalho no estilo # ... contendo o nome da classe, uma breve descrição da mesma e um aviso de direitos autorais.
 
-## 2 Comentários
+##2 - Comentários
 
 Para comentários de uma única linha deve-se começar com caracter #, dar espaço e iniciar a frase com letra maiúscula.
 ```ruby
 # This line is ignored by the ruby interpreter
 ```
 Para comentários de mais de uma linha NÃO se deve usar comentários em bloco iniciado com =begin e terminado com =end. Ao invés disso, deve-se usar comentários regulares de uma linha #
-
 
 ``` ruby
 # mau
@@ -22,7 +21,7 @@ outra linha de comentário
 # linha de comentário
 # outra linha de comentário
 ```
-## 3 Declaração de Variáveis
+##3 - Declaração de Variáveis
 
 * Na declaração de variáveis deve-se manter um nome conexo com a ação da variável.
 * Deve-se colocar “@” antes de todas as variáveis de instancia;
@@ -30,14 +29,14 @@ outra linha de comentário
 * Para variáveis compostas, mantem-se a escrita em letra minuscula, porem é necessário a utilização de “_” entre os nomes;
 * Deve-se inicializar os valores na declaração da variável;
 
-## 4 Declaração de classes e interfaces
+##4 - Declaração de classes e interfaces
 
 * Inicie criando o cabeçalho;
 * Declare as variáveis na seguinte ordem, públicas, protegidas e privadas;
 * Declare o construtor;
 * Declare os métodos;
 
-## 5 Indentação
+##5 - Indentação
 
 * Usar indentação de 2 espaços
 * Terminar cada arquivo com uma linha em branco
@@ -47,24 +46,55 @@ outra linha de comentário
 * As linhas devem ter no máximo 80 caracteres.
 * Deixar uma linha em branco acima da declaração do método; 
 
-### 5.1 Quebra de linha
+###5.1 - Quebra de linha
 
 Quando a expressão não couber em uma linha, quebre-a com os seguintes princípios:
 
-* Quebrar depois da vírgula
+* Quebrar depois da vírgula, depois de um ponto e depois da abertura do parênteses ou chaves. 
 * Quebrar antes do operador
-* Alinhar nova linha no mesmo nível do início da expressão da linha anterior.
-* Não usar `;` para indicar fim de instrução e linha. 
+* Alinhar nova linha no mesmo nível do início da expressão da linha anterior, se couber.
 
-## 6 Sintaxe
+``` ruby
+
+	params_medic_record = { :name => row[3], 
+	    	                :average => 0,
+	    	                :registry => row[2],
+	                        :speciality => row[4],
+	                        :department => row[1] 
+	                      } 
+
+```
+* Métodos com argumentos muito grandes ou com muitos argumentos podem ser armazenados em uma variavel apenas se o alinhamento em mais de uma linha não couber e ficar desorganizado.
+
+``` ruby
+
+# params_medic_record é muito grande pra ser usado como argumento do metodo                                         #work_unit_record.medics.find_or_create_by
+	params_medic_record = { 
+	    	:name => row[3], 
+	    	:average => 0,
+	    	:registry => row[2],
+	        :speciality => row[4],
+	        :department => row[1] 
+	} 
+        
+        # Como as hashs ficariam desorganizadas pela limitação do espaço aqui, ficou melhor
+        # armazenar em uma variavel hash. Observe que o parenteses está alinhado com o nome 
+        # do método.
+	medic_record = work_unit_record.medics.find_or_create_by(params_medic_record
+	                                                        ) # Alinahdo com o argumento
+
+```
+* Não usar `;` para indicar fim de instrução e linha, ruby não é C. 
+
+## 6 - Sintaxe
 * Declare uma classe sempre usando a primeira letra maiuscula;
 * Declare uma classe com nome composto, usando sempre a primeira letra de cada palavra em maiúsculo;
 * Não usar as palavras-chave and e or. Sempre usar && e ||. Também não utilizar `not`, ao invés disso utilizar `!` 
 * Não usar parênteses em ```if/unless/while```
 * Inicialize o construtor com ```def initialize ()```.
  
-## 7 Declarações
-### 7.1 Declaração de método
+##7 - Declarações
+###7.1 - Declaração de método
 
 * Usar ```def``` com parênteses apenas quando ele tiver argumentos. Deve-se omitir os parênteses quando o método não aceita nenhum argumento.
 
@@ -93,7 +123,7 @@ class TestClass
     # body omitted
   end
 ```
-### 7.2 Declaração `case`
+###7.2 - Declaração `case`
 
 O `when` deve estar indentado no mesmo nível do `case`:
 
@@ -105,7 +135,7 @@ O `when` deve estar indentado no mesmo nível do `case`:
   end …
 ```
 
-### 7.3 Declaração `for`
+###7.3 - Declaração `for`
 
 Deve seguir o seguinte padrão:
 
@@ -136,7 +166,7 @@ elem #=> NameError: undefined local variable or method 'elem'
 end
 ```
 
-### 7.4 Declaração `if-else, if-elsif-else e unless`
+###7.4 - Declaração `if-else, if-elsif-else e unless`
 ``` ruby
   if some_condition
     # body omitted
@@ -177,7 +207,7 @@ end
   do_something if some_condition
 ```
 
-## 8 Nomenclatura
+##8 - Nomenclatura
 
 * Use ``` modo_correto ``` conhedido como `snake_case` para métodos e variáveis.
 * Use ``` ModoCorreto ``` conhecido como `CamelCase` para classes e módulos.
@@ -185,7 +215,7 @@ end
 * Métodos que retornam um valor booleano devem terminar com interrogação `?`
 *Métodos com algum risco devem terminar com exclamação `!`
 
-## 9 Outras expressões
+##9 - Outras expressões
 
 * Prefira ```%w``` para a sintaxe de um array literal quando precisar de array de strings.
 
@@ -210,4 +240,3 @@ hash = { :one => 1, :two => 2, :three => 3 }
 Referências: 
 * [Ruby Style Sheet](https://github.com/bbatsov/ruby-style-guide) 
 * [Ruby Style Sheet Guide Git](https://github.com/styleguide/ruby)
-
