@@ -50,10 +50,29 @@ outra linha de comentário
 
 Quando a expressão não couber em uma linha, quebre-a com os seguintes princípios:
 
-* Quebrar depois da vírgula, depois de um ponto e depois da abertura do parênteses ou chaves. 
+* Quebrar depois da vírgula, depois da abertura do parênteses e chaves.
+* No caso de mensagem para objetos o `.` deverá seguir o padrão seguinte:
+
+``` ruby
+# bad - need to consult first line to understand second line
+one.two.three.
+  four
+
+# good - it's immediately clear what's going on the second line
+one.two.three
+  .four 
+```
+Exemplo real:
+
+``` ruby
+quantity = Medic.all.where(speciality: speciality,		         
+		                   work_unit_id: id_work_unit
+                          )
+                          .size 
+```
+
 * Quebrar antes do operador
 * Alinhar nova linha no mesmo nível do início da expressão da linha anterior, se couber.
-
 ``` ruby
 
 	params_medic_record = { :name => row[3], 
