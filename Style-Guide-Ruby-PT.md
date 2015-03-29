@@ -206,7 +206,28 @@ elem #=> NameError: undefined local variable or method 'elem'
 
 end
 ```
+* Evitar utilizar `do-end` para blocos de apenas uma linha em `each`, caso contrário, em bloco de mais de uma linha, utiliza-se o `do-end`.
 
+``` ruby
+names = ['Bozhidar', 'Steve', 'Sarah']
+
+# bad
+names.each do |name|
+  puts name
+end
+
+# good
+names.each { |name| puts name }
+
+# bad
+names.select do |name|
+  name.start_with?('S')
+end.map { |name| name.upcase }
+
+# good
+names.select { |name| name.start_with?('S') }.map { |name| name.upcase }
+
+```
 ###7.4 - Declaração `if-else, if-elsif-else e unless`
 ``` ruby
   if some_condition
