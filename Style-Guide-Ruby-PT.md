@@ -21,6 +21,28 @@ outra linha de comentário
 # linha de comentário
 # outra linha de comentário
 ```
+
+### 2.1 Comment annotations
+
+* Serve para atentar sobre alguma eventualidade do código, alertar para alteração, melhoria, insegurança de algum trecho de código. 
+* Comment annotation é usado imediatamente acima de um determinado código.
+* É escrito com caracteres em maiúsculo, `:`, um espaço e a descrição.
+* Se houver linhas múltiplas, a descrição do annotation deverá ter 2 espaços depois da annotation:
+
+``` ruby
+def bar
+  # FIXME: This has crashed occasionally since v3.2.1. It may
+  #   be related to the BarBazUtil upgrade.
+  baz(:quux)
+end
+```
+As annotations são listadas abaixo: 
+* Usar `TODO` para anotar a adição de features e funciolidades posteriormente.
+* Usar `FIXME` para anotar um código quebrado que necessita ser finalizado.
+* Usar `OPTIMIZE` para anotar um código que afeta a performance e deve ser melhorado.
+* Usar `HACK` para anotar um código questionável em sua prática de programação e que pode ser refatorado.
+* Usar `REVIEW` para anotar se parte do código está realmente inteligível. 
+
 ##3 - Declaração de Variáveis
 
 * Na declaração de variáveis deve-se manter um nome conexo com a ação da variável.
@@ -243,6 +265,14 @@ end
 ```
 
 * Use símbolos ao invés de strings
+### 9.1 Strings
+* Prefira ```%w``` para a sintaxe de um array literal quando precisar de array de strings.
+
+``` ruby
+  STATES = %w (draft, open, closed)
+```
+
+* Use símbolos ao invés de strings
 
 ``` ruby
 hash = { :one => 1, :two => 2, :three => 3 }
@@ -253,9 +283,31 @@ hash = { :one => 1, :two => 2, :three => 3 }
 ``` ruby
   email_with_name = "#{user.name} <#{user.email}>"
 ```
+* Usar `" "` ao invés de `' '` para declaração de string.
 
+### 9.2 Hashs e arrays
 
+* Preferir utilizar `array = []` e `hash = {}` do que `array = Array.new` e `hash = Hash.new` a não ser que sejam passados parâmetros para construtor.
 
+``` ruby
+# ruim
+array = Array.new
+hash = Hash.new
+
+# bom
+array = []
+hash = {}
+```
+### 9.3 Números
+
+* Para números grandes, é melhor declarar seu literal pois fica mais fácil de interpretar
+
+``` ruby
+# ruim
+number = 1000000
+# bom
+number = 1_000_000
+```
 Referências: 
 * [Ruby Style Sheet](https://github.com/bbatsov/ruby-style-guide) 
 * [Ruby Style Sheet Guide Git](https://github.com/styleguide/ruby)
