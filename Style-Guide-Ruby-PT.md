@@ -1,6 +1,15 @@
-##1 - Cabeçalho
+## 1 - Cabeçalho
 
-O código deve possuir um cabeçalho no estilo # ... contendo o nome da classe, uma breve descrição da mesma e um aviso de direitos autorais.
+O código deve possuir um cabeçalho no estilo:
+
+```
+ ###############################################################################File: Nome do arquivo.extensao (Ex.: User.rb)
+ #Purpose: Propósito da classe (Ex.: Esta classe modela todos os usuários)
+ #Notice: Direitos Autorais (Ex.: (c) TEM-DF. Todos Direitos Reservados)
+ ##############################################################################
+```
+
+Contendo o nome da classe, uma breve descrição da mesma e um aviso de direitos autorais.
 
 ##2 - Comentários
 
@@ -22,7 +31,7 @@ outra linha de comentário
 # outra linha de comentário
 ```
 
-### 2.1 Comment annotations
+### 2.1 - Comment annotations
 
 * Serve para atentar sobre alguma eventualidade do código, alertar para alteração, melhoria, insegurança de algum trecho de código. 
 * Comment annotation é usado imediatamente acima de um determinado código.
@@ -86,23 +95,27 @@ one.two.three
 ```
 Exemplo real:
 
-``` ruby
-quantity = Medic.all.where(speciality: speciality,		         
-		                   work_unit_id: id_work_unit
-                          )
-                          .size 
+```
+# good 
+ruby
+quantity = Medic.all.where(speciality: speciality,             
+                           work_unit_id: id_work_unit)
+                           .size
+
 ```
 
 * Quebrar antes do operador
 * Alinhar nova linha no mesmo nível do início da expressão da linha anterior, se couber.
-``` ruby
+``` 
+# good 
+ruby
 
-	params_medic_record = { :name => row[3], 
-	    	                :average => 0,
-	    	                :registry => row[2],
-	                        :speciality => row[4],
-	                        :department => row[1] 
-	                      } 
+  params_medic_record = { :name => row[3], 
+                        :average => 0,
+                        :registry => row[2],
+                        :speciality => row[4],
+                        :department => row[1]
+                        } 
 
 ```
 * Métodos com argumentos muito grandes ou com muitos argumentos podem ser armazenados em uma variavel apenas se o alinhamento em mais de uma linha não couber e ficar desorganizado.
@@ -110,19 +123,19 @@ quantity = Medic.all.where(speciality: speciality,
 ``` ruby
 
 # params_medic_record é muito grande pra ser usado como argumento do metodo                                         #work_unit_record.medics.find_or_create_by
-	params_medic_record = { 
-	    	:name => row[3], 
-	    	:average => 0,
-	    	:registry => row[2],
-	        :speciality => row[4],
-	        :department => row[1] 
-	} 
+  params_medic_record = { 
+        :name => row[3], 
+        :average => 0,
+        :registry => row[2],
+        :speciality => row[4],
+        :department => row[1] 
+  } 
         
         # Como as hashs ficariam desorganizadas pela limitação do espaço aqui, ficou melhor
         # armazenar em uma variavel hash. Observe que o parenteses está alinhado com o nome 
         # do método.
-	medic_record = work_unit_record.medics.find_or_create_by(params_medic_record
-	                                                        ) # Alinahdo com o argumento
+  medic_record = work_unit_record.medics.find_or_create_by(params_medic_record
+                                                          ) # Alinahdo com o argumento
 
 ```
 * Não usar `;` para indicar fim de instrução e linha, ruby não é C. 
