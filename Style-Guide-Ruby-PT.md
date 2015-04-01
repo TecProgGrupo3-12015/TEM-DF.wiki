@@ -3,7 +3,8 @@
 O código deve possuir um cabeçalho no estilo:
 
 ```
- ###############################################################################File: Nome do arquivo.extensao (Ex.: User.rb)
+ ##############################################################################
+ #File: Nome do arquivo.extensao (Ex.: User.rb)
  #Purpose: Propósito da classe (Ex.: Esta classe modela todos os usuários)
  #Notice: Direitos Autorais (Ex.: (c) TEM-DF. Todos Direitos Reservados)
  ##############################################################################
