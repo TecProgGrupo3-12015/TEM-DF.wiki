@@ -9,8 +9,8 @@ O código deve possuir um cabeçalho no estilo:
  #Notice: Direitos Autorais (Ex.: (c) TEM-DF. Todos Direitos Reservados)
  ##############################################################################
 ```
-Deve-se pular uma linha antes do início da classe.
 Contendo o nome da classe, uma breve descrição da mesma e um aviso de direitos autorais.
+Deve-se pular uma linha antes do início da classe.
 
 ##2 - Comentários
 
