@@ -1,4 +1,4 @@
-##1- Models
+##1 Models
 ##1.1 Active Record
 * The order in model classes must follow the example:
 ``` ruby
